@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IgLis — Leather Keychains</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url('file:///C:/Users/kalan/Downloads/svetlo-koricnevyi-kozanyi-teksturirovannyi-fon.jpg') center/cover no-repeat fixed;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.75);
+      text-align: center;
+      padding: 25px;
+      font-size: 2em;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .menu-btn {
+      position: fixed;
+      left: 20px;
+      top: 20px;
+      font-size: 26px;
+      color: white;
+      background: rgba(0,0,0,0.75);
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      z-index: 1001;
+      transition: 0.2s;
+    }
+
+    .menu-btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: rgba(0, 0, 0, 0.9);
+      overflow-x: hidden;
+      transition: 0.3s;
+      padding-top: 80px;
+      z-index: 1000;
+    }
+
+    .sidebar a {
+      padding: 12px 25px;
+      text-decoration: none;
+      font-size: 20px;
+      color: #f1f1f1;
+      display: block;
+      transition: 0.2s;
+    }
+
+    .sidebar a:hover {
+      background: #ba8b02;
+      color: #fff;
+    }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+  align-items: stretch; /* выравниваем карточки по высоте */
+}
+
+.product {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column; /* выстраиваем содержимое вертикально */
+  justify-content: space-between; /* распределяем вверх и низ */
+}
+
+
+    .content {
+      min-height: calc(100vh - 100px);
+      padding: 80px 20px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.5);
+      margin: 0 auto;
+      max-width: 1000px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      animation: fadeIn 0.6s ease;
+    	}
+	.product.wide {
+  	grid-column: span 2;
+	}
+
+	.product.wide img {
+  	width: 100%;
+  	height: 300px;
+  	object-fit: cover;
+	}
+
+
+    h2 {
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+
+    p {
+      line-height: 1.6;
+      font-size: 1.1em;
+    }
+
+    .store-intro {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      animation: fadeIn 0.8s ease;
+    }
+
+    .store-intro p {
+      font-size: 1.05em;
+      color: #f5f5f5;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .product {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      transform: scale(1.03);
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .product img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .product h3 {
+      color: #ffcc00;
+      margin-bottom: 5px;
+    }
+
+    .product p {
+      font-size: 1em;
+      color: #ddd;
+    }
+
+    footer {
+      background: rgba(0,0,0,0.85);
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      box-shadow: 0 -4px 15px rgba(0,0,0,0.3);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .content {
+        margin: 10px;
+        padding: 60px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <header>IgLis — Leather Keychains</header>
+
+  <div id="sidebar" class="sidebar">
+    <a href="#" onclick="showSection('store')">🛍️ Store</a>
+    <a href="#" onclick="showSection('about')">ℹ️ About Us</a>
+    <a href="#" onclick="showSection('contacts')">📞 Contacts</a>
+  </div>
+
+  <!-- STORE -->
+  <div id="store" class="content">
+    <div class="store-intro">
+      <h2 style="margin-bottom:20px; color:#ffcc00;">We create gift leather keychains and accessories</h2>
+      <p>
+        for event agents, hotels, tour operators, winegrowers and photographers.<br><br>
+        <b>Branding:</b> laser engraving or foil stamping — your logo looks stylish and professional.<br>
+        You can choose a design from our ready-made bases or customize your own.<br>
+        <b>Colour, size and finish</b> — your choice.<br>
+        <b>Minimum quantity:</b> 25 pcs.
+      </p>
+    </div>
+
+    <h2>Our Store</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://imgpx.com/HY8Q0lkMa6VC.jpg" alt="Keychain 1">
+        <h3>Flat leather keychain with engraving/embossing</h3>
+        <p>Price: from 7$</p>
+      </div>
+      <div class="product">
+        <img src="https://imgpx.com/50UxwE5aG0fQ.jpg" alt="Keychain 2">
+        <h3>Flat leather keychain with engraving/embossing on one side</h3>
+        <p>Price: from 7$</p>
+      </div>
+      <div class="product">
+        <img src="https://imgpx.com/qAglSHl0oRrq.jpg" alt="Keychain 3">
+        <h3>Flat leather keychain with engraving/embossing on two sides</h3>
+        <p>Price: from 8$</p>
+      </div>
+      <div class="product">
+        <img src="https://imgpx.com/4k6n2Nl4Ziy2.jpg" alt="Keychain 4">
+        <h3>Flat leather keychain with leather overlay with engraving/embossing on one side</h3>
+        <p>Price: from 8$</p>
+      </div>
+      <div class="product">
+        <img src="https://imgpx.com/2ucVHno70PQa.jpg" alt="Keychain 5">
+        <h3>Flat leather keychain with leather overlays with engraving/embossing on both sides</h3>
+        <p>Price: from 9$</p>
+      </div>
+      <div class="product">
+        <img src="https://imgpx.com/Rpc6PxLupYxD.jpg" alt="Keychain 6">
+        <h3>Leather keychain case for flash drive (including 4G flash drive)</h3>
+        <p>Price: from 9$</p>
+      </div>
+      <div class="product">
+        <img src="https://imgpx.com/7WF4pTN1gnmK.jpg" alt="Keychain 7">
+        <h3>3D leather keychain</h3>
+        <p>Price: from 9$</p>
+      </div>
+      <div class="product">
+        <img src="https://imgpx.com/mC2hBILv2fgO.jpg" alt="Keychain 6">
+        <h3>Leather keychain with metal insert with engraving on one side</h3>
+        <p>Price: from 8$</p>
+      </div>
+      <div class="product">
+        <img src="https://imgpx.com/9sCPn3rGr7F9.jpg" alt="Keychain 6">
+        <h3>Metal keychain with engraving on one side</h3>
+        <p>Price: from 7$</p>
+      </div>
+      <div class="product">
+        <img src="" alt="Keychain 6">
+        <h3>Metal keychain with engraving on both sides</h3>
+        <p>Price: from 8$</p>
+      </div>
+      <div class="product wide">
+        <img src="https://imgpx.com/jDkysK5Z30az.jpg" alt="Keychain 6">
+        <h3>Leather gift bags for bottles of wine (alcoholic beverages) in assortment</h3>
+        <p>Price: from 40$</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT US -->
+<div id="about" class="content" style="display:none;">
+  <h2>About Us</h2>
+
+  <p>
+    IgLis is a family workshop where leather goods with character are born.  
+    We create things that combine aesthetics, practicality and the soul of a craftsman.  
+    Each of our products is handmade from premium quality genuine leather,  
+    with attention to the smallest details.
+  </p>
+
+  <p>
+    Our leather key chains and accessories are chosen as:<br>
+    🎁 corporate souvenirs<br>
+    💼 gifts for clients and partners<br>
+    📸 stylish details for events and photo shoots<br>
+    and for branding — with laser engraving or foil stamping of a logo, name, date or image.
+  </p>
+
+  <p>
+    We value an individual approach, so each order is created for the client:<br>
+    you choose the color, shape, logo, packaging — we implement your idea with precision down to the smallest detail.<br>
+    For your convenience, we can make a sample, provide a photo/video report,  
+    and ensure that the result matches your idea.
+  </p>
+
+  <p>
+    ⏱️ Production takes 7–10 days<br>
+    📦 Minimum order — 25 pcs<br>
+    🚚 Delivery — throughout Europe and America.
+  </p>
+
+  <hr style="border: 1px solid #ffcc00; width: 60%; margin: 40px auto;">
+
+  <h3>🎯 Our mission</h3>
+  <p>
+    To help you find the perfect gift or souvenir for any event —  
+    event, corporate party, team building, wedding or business meeting.  
+    We create not just products, but an emotion that you want to hold in your hands.
+  </p>
+
+  <p>Because we believe: true beauty is in the details.</p>
+
+  <hr style="border: 1px solid #ffcc00; width: 60%; margin: 40px auto;">
+
+  <p>
+    🌍 We work from Ukraine.  
+    We may not yet speak English perfectly,  
+    but we understand our customers perfectly —  
+    through respect, attention and sincere attitude.  
+    Write to us in Direct Instagram or messengers,  
+    and we will be happy to help you embody your idea in leather.
+  </p>
+
+  <p style="text-align:center; margin-top:30px;">
+    💬 For orders, please contact us in Direct:  
+    <a href="https://instagram.com/leather.gifts.by.iglis" 
+       target="_blank" 
+       style="color:#ffcc00; font-weight:600; text-decoration:none;">
+       @leather.gifts.by.iglis
+    </a>
+  </p>
+</div>
+
+
+  <!-- CONTACTS -->
+<style>
+  /* Стили для вкладки Contacts */
+  #contacts {
+    font-size: 1.3em;
+    line-height: 1.8;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  #contacts h2 {
+    font-size: 2em;
+    margin-bottom: 25px;
+    color: #ffcc00;
+    letter-spacing: 1px;
+  }
+
+  #contacts p {
+    margin: 12px 0;
+  }
+
+  #contacts b {
+    color: #ffcc00;
+    font-weight: 600;
+  }
+
+  #contacts a {
+    color: #ffcc00;
+    font-size: 1.1em;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  #contacts a:hover {
+    text-decoration: underline;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 0.9em;
+    color: #999;
+  }
+</style>
+
+<div id="contacts" class="content" style="display:none;">
+  <h2>Contact Us</h2>
+  <p>📱 <b>WhatsApp / Telegram:</b> +380 98 387 80 23</p>
+  <p>📸 <b>Instagram:</b> 
+    <a href="https://instagram.com/leather.gifts.by.iglis" target="_blank">@leather.gifts.by.iglis</a>
+  </p>
+</div>
+
+<footer>© 2025 IgLis — Handmade Leather Keychains</footer>
+
+<script>
+  function toggleMenu() {
+    const sidebar = document.getElementById("sidebar");
+    sidebar.style.width = sidebar.style.width === "220px" ? "0" : "220px";
+  }
+
+  function showSection(section) {
+    document.querySelectorAll(".content").forEach(div => div.style.display = "none");
+    document.getElementById(section).style.display = "block";
+    toggleMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  showSection('store');
+</script>
+
+</body>
+</html>
+
+
